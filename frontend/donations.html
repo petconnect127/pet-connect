@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Management - Pet Connect</title>
+            <link rel="stylesheet" href="../styles/donations.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/donations.js"></script>
+
+    <style>
+      
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-paw"></i> PET CONNECT <span>(NGO PORTAL)</span></div>
+        <nav class="nav-links">
+            <a href="./ngo-dashboard.html">Dashboard</a>
+            <a href="./pet-list.html">Pet Inventory</a>
+            <a href="./adoption-requests.html">Adoptions</a>
+            <img src="" id="navProfilePhoto" class="profile-trigger" alt="NGO" onclick="window.location.href='edit-ngo.html'">
+            <a href="#" onclick="logout()" style="color: #ef4444; font-size: 18px; margin-left: 20px;"><i class="fa-solid fa-power-off"></i></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="" id="sidebarPhoto" class="profile-img-large" alt="NGO">
+                <h3 class="ngo-name" id="ngoName">Loading...</h3>
+                <p class="ngo-email" id="ngoEmail">Contact Loading...</p>
+
+                <button class="menu-btn" onclick="goTo('ngo-dashboard.html')"><i class="fa-solid fa-chart-line"></i> Overview</button>
+                <button class="menu-btn" onclick="goTo('./pet-list.html')"><i class="fa-solid fa-dog"></i> My Pets</button>
+                <button class="menu-btn" onclick="goTo('adoption-requests.html')"><i class="fa-solid fa-file-signature"></i> Adoption Requests</button>
+                <button class="menu-btn" onclick="goTo('./adoption-history.html')"><i class="fa-solid fa-history"></i> Adoption History</button>
+                <button class="menu-btn active"><i class="fa-solid fa-hand-holding-heart"></i> Donations</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="margin:0;">Donation Management</h2>
+                <div id="stats" style="font-weight: 600; color: #64748b; font-size: 14px;"></div>
+            </div>
+
+            <div class="mgmt-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donor ID</th>
+                            <th>Donor Name</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationsBody">
+                        <tr><td colspan="6" style="text-align:center; padding:40px;">Loading donations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>©2026 Pet Connect NGO Portal. All Rights Reserved</p>
+    </footer>
+
+<script>
+  
+</script>
+
+</body>
+</html>

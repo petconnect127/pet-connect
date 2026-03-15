@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="../styles/lost-found.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+        <script src="../backend/lost-found.js"></script>
+
+
+    <style>
+      
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+        
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html" class="active">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="openNotifications()" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper" style="padding: 40px 5%;">
+        <div class="filter-section">
+            <div class="header-top-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                <div>
+                    <h1 style="font-size: 1.8rem; color: #2d3436; font-weight: 800; margin:0;">Lost & Found</h1>
+                    <p style="color: #636e72; font-size: 0.85rem; margin-top: 5px;">Help reunite these pets with their families</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <a href="my-missing-reports.html" style="background: #f0f7ff; color: #4a90e2; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid #4a90e2;">My Reports</a>
+                    <a href="report-missing.html" class="report-btn"><i class="fa-solid fa-bullhorn"></i> Report Lost</a>
+                </div>
+            </div>
+
+            <div class="search-controls">
+                <div class="input-group">
+                    <input type="text" id="nameSearchInput" placeholder="Search Pet Name...">
+                </div>
+                <div class="input-group">
+                    <select id="speciesFilter">
+                        <option value="">All Species</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="locationSearchInput" placeholder="Search Location (e.g. Panjim)...">
+                </div>
+                <button id="clearBtn"><i class="fa-solid fa-rotate-left"></i> Clear</button>
+            </div>
+        </div>
+
+        <div id="petGrid"></div>
+    </main>
+
+    <footer style="text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 14px;">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+     
+    </script>
+</body>
+</html>

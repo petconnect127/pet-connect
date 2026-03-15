@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Dashboard - Pet Connect</title>
+    
+    <link rel="stylesheet" href="../styles/vet-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="../backend/vet-dashboard.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-house-chimney-medical"></i> 
+            PET CONNECT <span>(VET)</span>
+        </div>
+        <nav class="nav-links">
+            <a href="vet-dashboard.html" class="active">Dashboard</a>
+            <a href="patient-records.html">Patient Records</a>
+            <img src="" id="navProfilePhoto" class="profile-trigger" alt="Profile" onclick="window.location.href='edit-vet.html'">
+            <a href="#" onclick="logout()" style="color: #ef4444; font-size: 18px; margin-left: 20px;"><i class="fa-solid fa-power-off logout-icon"></i></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="" id="sidebarPhoto" class="profile-img-large" alt="Doctor">
+                <h3 class="vet-name" id="vetName">Loading...</h3>
+                <p class="vet-spec" id="vetSpec">Specialist</p>
+
+                <button class="menu-btn active"><i class="fa-solid fa-grid-2"></i> Overview</button>
+                <button class="menu-btn" onclick="window.location.href='appointments.html'"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+                <button class="menu-btn" onclick="window.location.href='patient-records.html'"><i class="fa-solid fa-paw"></i> My Patients</button>
+                <button class="menu-btn" onclick="window.location.href='edit-vet.html'"><i class="fa-solid fa-sliders"></i> Clinic Settings</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon blue-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3 id="todaySlots">--</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon green-icon"><i class="fa-solid fa-dog"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalPatients">--</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h2 style="font-size: 18px; margin: 0 0 10px 0;">Recent Appointments</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Pet Name</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                            <th>Quick Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentTable">
+                        <tr>
+                            <td colspan="5" style="text-align:center; padding:30px; color:#94a3b8;">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Loading tasks...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

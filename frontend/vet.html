@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find a Vet - Pet Connect</title>
+    <link rel="stylesheet" href="style.css"> 
+        <link rel="stylesheet" href="../styles/vet.css"> 
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/vet.js"></script>
+
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+
+      
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html" class="active">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="openNotifications()" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" id="userProfilePhoto" alt="Profile">
+            </div>
+
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="vet-page-container">
+        <div class="page-header" style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px;">
+            <div>
+                <h2 style="margin:0; font-size: 1.8rem; color: #1e293b;">Medical Specialists</h2>
+                <p style="color: #64748b; margin-top: 5px;">Book professional care for your pets</p>
+            </div>
+            <a href="my-appointments.html" class="my-reports-btn">
+                <i class="fa-solid fa-calendar-check"></i> My Bookings
+            </a>
+        </div>
+        
+        <div id="vetGrid" class="vet-grid">
+            <p id="loadingStatus">Scanning for specialists...</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>©2026 Pet Connect. All Rights Reserved</p>
+        <p class="made-with">
+            Made with <i class="fa-solid fa-heart" style="color:red;"></i> for pets
+        </p>
+    </footer>
+
+    
+</body>
+</html>

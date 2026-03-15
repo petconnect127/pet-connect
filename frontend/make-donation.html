@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../styles/make-donation.css"> 
+
+    <title>Make a Donation - Pet Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/make-donation.js"></script>
+
+    <style>
+       
+    </style>
+</head>
+<body>
+
+<div class="donation-card">
+    <div class="header">
+        <i class="fa-solid fa-money-bill-wave"></i>
+        <h2>Cash Donation</h2>
+        <p>Submit your intent to donate cash.</p>
+    </div>
+
+    <div class="cash-notice">
+        <strong>Cash Payment:</strong> Enter the amount, then visit the NGO office. Status updates once cash is received.
+    </div>
+
+    <form id="donationForm">
+        <div class="input-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" placeholder="Enter amount" required min="1">
+        </div>
+        <button type="submit" class="submit-btn" id="subBtn">Submit Intent</button>
+    </form>
+</div>
+
+<script>
+   
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+ /* Profile Circle Styling - Ensuring it overrides any global img styles */
+        .profile-trigger {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: 0.3s;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .profile-trigger:hover {
+            border-color: #22c55e;
+            transform: scale(1.05);
+        }
+        .profile-trigger img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 50%;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logout-icon {
+            color: #ef4444;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .logout-icon:hover {
+            transform: scale(1.1);
+        }
+        /* Fixing conflict with style.css logo height */
+        .navbar .logo img {
+            height: 100px !important; 
+            width: auto !important;
+        }

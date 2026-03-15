@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Missing Reports - Pet Connect</title>
+    
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="../styles/my-missing-reports.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/my-missing-reports.js"></script>
+
+
+    <style>
+       
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo"> PET CONNECT
+        </div>
+
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html" class="active">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="page-header">
+            <div>
+                <h1 style="font-size: 2rem; color: #1e293b; font-weight: 800; margin: 0;">My Missing Reports</h1>
+                <p style="color: #64748b; margin-top: 5px;">Manage your reports and view community sightings.</p>
+            </div>
+            <i class="fa-solid fa-xmark close-page-btn" onclick="window.location.href='lost-found.html'" title="Back to Lost & Found"></i>
+        </div>
+
+        <div id="petContainer">
+            <p style="text-align:center; grid-column: 1/-1; padding: 50px; color: #64748b;">Loading your reports...</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+     
+    </script>
+</body>
+</html>

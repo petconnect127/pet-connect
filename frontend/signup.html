@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Pet Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body { 
+            background: var(--bg-light); 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* Navbar Styling */
+        .navbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-weight: bold; display: flex; align-items: center; gap: 10px; color: var(--text-dark); }
+        .logo img { height: 35px; }
+        nav a { text-decoration: none; margin-left: 20px; color: var(--text-muted); font-weight: 500; }
+        nav a.active { color: var(--primary-blue); }
+
+        .auth-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+        .auth-card {
+            background: white; padding: 40px; border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            width: 100%; max-width: 500px; text-align: center;
+        }
+
+        .input-group { margin-bottom: 18px; text-align: left; }
+        .input-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+        
+        input, select, textarea {
+            width: 100%; padding: 12px 15px; border: 1px solid #e2e8f0;
+            border-radius: 10px; font-size: 14px; outline: none; transition: 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+        /* Days and Times Layout */
+        .days-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+        .day-checkbox { display: none; }
+        .day-label {
+            padding: 6px 12px; border: 1px solid #e2e8f0; border-radius: 8px;
+            cursor: pointer; font-size: 12px; transition: 0.3s; background: #fff;
+        }
+        .day-checkbox:checked + .day-label { background: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+
+        .time-group { display: flex; align-items: center; gap: 10px; }
+        .time-group input { flex: 1; }
+
+        .btn-primary {
+            width: 100%; background: var(--primary-blue); color: white;
+            padding: 14px; border: none; border-radius: 12px;
+            font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+        .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        #signupMessage { margin-top: 15px; font-size: 14px; min-height: 20px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><img src="./images/logo.png" alt="logo"> PET CONNECT</div>
+        <nav><a href="index.html">Home</a><a href="login.html">Login</a></nav>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2 style="color: #1e293b; margin-bottom: 8px;">Create Account</h2>
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 30px;">Join our community of pet lovers</p>
+            
+            <form id="signupForm">
+                <div class="input-group">
+                    <label>Registration Type</label>
+                    <select name="role" id="roleSelect" required>
+                        <option value="user">Animal Lover (User)</option>
+                        <option value="vet">Veterinarian</option>
+                        <option value="ngo">NGO Organization</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Full Name / NGO Name" autocomplete="name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email Address" autocomplete="email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Create Password" autocomplete="new-password" required>
+                </div>
+
+                <div id="extraFields"></div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">Create Account</button>
+            </form>
+            
+            <p id="signupMessage"></p>
+            <p style="margin-top:25px; font-size:14px; color:#64748b;">
+                Already have an account? <a href="login.html" style="color: #3b82f6; font-weight: 700; text-decoration: none;">Login</a>
+            </p>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 40px; color: #94a3b8; font-size: 14px;">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        const supabase = createClient("https://wckrphcrylyzycmrfgra.supabase.co", "sb_publishable_8XwWwSVu2FFlOrEYElt66w_vjfnpzMC");
+
+        const form = document.getElementById("signupForm");
+        const msg = document.getElementById("signupMessage");
+        const roleSelect = document.getElementById("roleSelect");
+        const extraFields = document.getElementById("extraFields");
+
+        const updateFields = () => {
+            const role = roleSelect.value;
+            extraFields.innerHTML = ""; 
+
+            if (role === "user") {
+                extraFields.innerHTML = `
+                    <div class="input-group"><input type="text" name="contact" placeholder="Contact Number" required></div>
+                    <div class="input-group"><label>Profile Photo</label><input type="file" name="photo_file" accept="image/*"></div>`;
+            } 
+            else if (role === "vet") {
+                extraFields.innerHTML = `
+                    <div class="input-group"><input type="text" name="clinic_name" placeholder="Clinic Name" required></div>
+                    <div class="input-group"><input type="text" name="contact" placeholder="Mobile Number" required></div>
+                    <div class="input-group"><input type="text" name="license" placeholder="Vet License Number" required></div>
+                    <div class="input-group"><input type="text" name="specialist" placeholder="Specialization (e.g. Surgeon)" required></div>
+                    <div class="input-group"><input type="text" name="clinic_address" placeholder="Clinic Address" required></div>
+                    
+                    <div class="input-group">
+                        <label>Clinic Working Days</label>
+                        <div class="days-selector">
+                            ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => `
+                                <input type="checkbox" name="working_days" value="${day}" id="day-${day}" class="day-checkbox">
+                                <label for="day-${day}" class="day-label">${day}</label>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Clinic Hours</label>
+                        <div class="time-group">
+                            <input type="time" name="time_from" required>
+                            <span style="color:#94a3b8">to</span>
+                            <input type="time" name="time_to" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group"><label>Clinic/Doctor Photo</label><input type="file" name="photo_file" accept="image/*"></div>`;
+            } 
+            else if (role === "ngo") {
+                extraFields.innerHTML = `
+                    <div class="input-group"><input type="text" name="reg_no" placeholder="NGO Registration Number" required></div>
+                    <div class="input-group"><input type="text" name="address" placeholder="NGO Office Address" required></div>
+                    <div class="input-group"><input type="text" name="office_phone" placeholder="Office Phone" required></div>
+                    <div class="input-group"><input type="text" name="landline" placeholder="Landline (Optional)"></div>
+                    <div class="input-group"><input type="url" name="website" placeholder="Website URL (https://...)"></div>
+                    <div class="input-group"><label>NGO Logo</label><input type="file" name="photo_file" accept="image/*"></div>`;
+            }
+        };
+
+        roleSelect.addEventListener("change", updateFields);
+        updateFields();
+
+        async function uploadImage(file) {
+            if (!file) return null;
+            const fileExt = file.name.split('.').pop();
+            const fileName = `avatars/${Date.now()}.${fileExt}`;
+            const { data, error } = await supabase.storage.from('avatars').upload(fileName, file);
+            if (error) throw error;
+            const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(fileName);
+            return urlData.publicUrl;
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            msg.style.color = "#3b82f6";
+            msg.innerText = "Creating your account...";
+
+            try {
+                let photoUrl = null;
+                const fileInput = form.querySelector('input[type="file"]');
+                if (fileInput && fileInput.files[0]) {
+                    photoUrl = await uploadImage(fileInput.files[0]);
+                }
+
+                const role = roleSelect.value;
+                let error;
+
+                if (role === "vet") {
+                    const selectedDays = Array.from(form.querySelectorAll('input[name="working_days"]:checked')).map(cb => cb.value).join(', ');
+                    const { error: vetErr } = await supabase.from("vet").insert([{
+                        vet_name: form.name.value,
+                        vet_email: form.email.value,
+                        vet_password: form.password.value,
+                        vet_clinic_name: form.clinic_name.value,
+                        vet_mobile: form.contact.value,
+                        vet_license: form.license.value,
+                        vet_specialist: form.specialist.value,
+                        vet_clinic_address: form.clinic_address.value,
+                        vet_clinic_days: selectedDays,
+                        vet_clinic_timing: `${form.time_from.value} - ${form.time_to.value}`,
+                        vet_photo_url: photoUrl
+                    }]);
+                    error = vetErr;
+                } 
+                else if (role === "user") {
+                    const { error: userErr } = await supabase.from("animal_lover").insert([{
+                        animal_lover_name: form.name.value,
+                        animal_lover_email: form.email.value,
+                        animal_lover_password: form.password.value,
+                        contact: form.contact.value,
+                        photo_link: photoUrl 
+                    }]);
+                    error = userErr;
+                } 
+                else if (role === "ngo") {
+                    const { error: ngoErr } = await supabase.from("ngo").insert([{
+                        ngo_name: form.name.value,
+                        ngo_email: form.email.value,
+                        ngo_password: form.password.value,
+                        ngo_registration_no: form.reg_no.value,
+                        ngo_address: form.address.value,
+                        ngo_office_phone: form.office_phone.value,
+                        ngo_landline: form.landline.value,
+                        ngo_website: form.website.value,
+                        ngo_photo_url: photoUrl
+                    }]);
+                    error = ngoErr;
+                }
+
+                if (error) throw error;
+
+                msg.style.color = "#22c55e";
+                msg.innerText = "Success! Redirecting to login...";
+                setTimeout(() => window.location.href = "login.html", 1500);
+
+            } catch (err) {
+                msg.style.color = "#dc2626";
+                msg.innerText = "Error: " + err.message;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

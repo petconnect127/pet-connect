@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt a Pet - Pet Connect</title>
+    
+    <link rel="stylesheet" href="../styles/complete-adoption.css">
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="../styles/adopt.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script> 
+        <script src="../backend/adopt.js"></script> 
+
+    
+    <style>
+       
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+        
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html" class="active">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="openNotifications()" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="filter-section">
+            <div class="filter-header-row">
+                <h2 style="margin:0; color:#333;">Find Your Companion</h2>
+                <a href="my-adoptions.html" class="my-adoptions-btn">
+                    <i class="fa-solid fa-heart"></i> My Adoptions
+                </a>
+            </div>
+            <div class="search-controls">
+                <div class="input-group">
+                    <select id="speciesFilter">
+                        <option value="">All Species</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="locationSearchInput" placeholder="Search by Location...">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="nameSearchInput" placeholder="Search by Pet Name...">
+                </div>
+                <button class="btn-green" id="searchBtn">Clear Filters</button>
+            </div>
+        </div>
+
+        <div id="petContainer" class="pet-grid"></div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+     
+    </script>
+</body>
+</html>

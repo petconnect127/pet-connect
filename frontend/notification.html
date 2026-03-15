@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="supabase.js"></script>
+
+    <style>
+        /* Profile & Navbar Fixes */
+        .profile-trigger {
+            width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+            cursor: pointer; border: 2px solid #e2e8f0; transition: 0.3s;
+            background: #f8fafc; display: flex; align-items: center;
+            justify-content: center; overflow: hidden;
+        }
+        .profile-trigger img { width: 100%; height: 100%; object-fit: cover; }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .logout-icon { color: #ef4444; font-size: 1.2rem; cursor: pointer; transition: 0.2s; }
+
+        /* Notification Styling */
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            flex: 1;
+            width: 90%;
+        }
+
+        /* Header Row with X icon */
+        .notif-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .close-icon {
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close-icon:hover { color: #ef4444; transform: scale(1.1); }
+
+        .notification {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .notification:hover { transform: translateY(-2px); }
+        .unread { border-left: 5px solid red; }
+        .read { border-left: 5px solid green; }
+        .time { font-size: 12px; color: #777; margin-top: 5px; }
+
+        h2 { margin: 0; color: #333; }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo" style="height:50px !important;"> PET CONNECT
+        </div>
+
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.reload()" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" id="userProfilePhoto" alt="Profile">
+            </div>
+
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="notif-header">
+            <h2>Notifications</h2>
+            <i class="fa-solid fa-xmark close-icon" onclick="window.location.href='user-dashboard.html'" title="Close and return to Home"></i>
+        </div>
+        <div id="notifList"></div>
+    </div>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+        <p class="made-with">
+            Made with <i class="fa-solid fa-heart" style="color:red;"></i> for pets
+        </p>
+    </footer>
+
+    <script>
+        /* 1. YOUR ORIGINAL LOGIC (Untouched) */
+        document.addEventListener("DOMContentLoaded", function() {
+            loadNotifications();
+            loadNavbarData(); 
+        });
+
+        async function loadNotifications() {
+            const userId = localStorage.getItem("user_id");
+            const { data } = await sb
+                .from("notification")
+                .select("*")
+                .eq("animal_lover_id", userId)
+                .order("notification_date", { ascending: false });
+
+            const container = document.getElementById("notifList");
+
+            if (!data || data.length === 0) {
+                container.innerHTML = "<p>No notifications</p>";
+                return;
+            }
+
+            container.innerHTML = ""; 
+            data.forEach(n => {
+                const cls = n.status === "unread" ? "notification unread" : "notification read";
+                container.innerHTML += `
+                    <div class="${cls}" onclick="openPet('${n.missing_animal_id}','${n.notification_id}')">
+                        <p>${n.message}</p>
+                        <div class="time">
+                            ${new Date(n.notification_date).toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function openPet(petId, notifId) {
+            await sb
+                .from("notification")
+                .update({ status: "read" })
+                .eq("notification_id", notifId);
+
+            window.location.href = "missing-details.html?id=" + petId;
+        }
+
+        /* 2. NAVBAR HELPER FUNCTIONS */
+        async function loadNavbarData() {
+            const userId = localStorage.getItem("user_id");
+            if (!userId) return;
+
+            const { data: user } = await sb.from("animal_lover").select("animal_lover_name, photo_link").eq("animal_lover_id", userId).single();
+            if (user) {
+                const photoImg = document.getElementById("userProfilePhoto");
+                const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.animal_lover_name)}&background=random`;
+                photoImg.src = user.photo_link || fallback;
+                photoImg.onerror = () => { photoImg.src = fallback; };
+            }
+
+            const { count } = await sb.from("notification").select("*", { count: "exact", head: true }).eq("animal_lover_id", userId).eq("status", "unread");
+            document.getElementById("notifCount").innerText = count || 0;
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>

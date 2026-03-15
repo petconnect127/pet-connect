@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard - Pet Connect</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../styles/ngo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <style>
+        /* Ensuring the tracking grid exists and looks good */
+        .adoption-tracking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        /* Fix for status cards if they aren't in your CSS */
+        .status-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .status-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        .pending { background: #fef3c7; color: #92400e; }
+        .approved { background: #dcfce7; color: #166534; }
+        .rejected { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+        
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html" class="active">NGO</a>
+        </nav>
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="section-title">
+            <h2><i class="fa-solid fa-paw" style="color:#3b82f6;"></i> My Adoption Tracking</h2>
+            <a href="my-adoptions.html" class="header-btn">
+                <i class="fa-solid fa-clock-rotate-left"></i> Full History
+            </a>
+        </div>
+        
+        <div id="adoptionTracker" class="adoption-tracking-grid">
+            <p style="color:#64748b;">Loading your requests...</p>
+        </div>
+
+        <br><br>
+
+        <div class="section-title">
+            <h2><i class="fa-solid fa-hand-holding-heart" style="color:#22c55e;"></i> Support an NGO</h2>
+            <a href="user-history.html" class="header-btn donation-history-btn">
+                <i class="fa-solid fa-receipt"></i> My Donations
+            </a>
+        </div>
+        
+        <div id="ngoList" class="ngo-grid">
+            <p style="color:#64748b;">Loading NGOs...</p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const userId = localStorage.getItem("user_id");
+            if (!userId) { window.location.href = "login.html"; return; }
+            await initHeader(userId);
+            loadAdoptions(userId);
+            loadNGOs();
+        });
+
+        async function initHeader(userId) {
+            const { data: user } = await sb.from("animal_lover").select("animal_lover_name, photo_link").eq("animal_lover_id", userId).single();
+            if (user) {
+                const userPhoto = document.getElementById("userProfilePhoto");
+                const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.animal_lover_name)}&background=random`;
+                userPhoto.src = user.photo_link || fallback;
+            }
+            const { count } = await sb.from("notification").select("*", { count: "exact", head: true }).eq("animal_lover_id", userId).eq("status", "unread");
+            document.getElementById("notifCount").innerText = count || 0;
+        }
+
+        async function loadAdoptions(userId) {
+            const container = document.getElementById("adoptionTracker");
+            const { data: requests, error } = await sb.from("adopt_application")
+                .select(`adopt_appl_id, adopt_appl_status, stray_animal (animal_name, stray_animal_photolink)`)
+                .eq("animal_lover_id", userId)
+                .order("created_at", { ascending: false })
+                .limit(3);
+            
+            if (error || !requests || !requests.length) {
+                container.innerHTML = "<p style='color:#64748b; padding: 20px; background:white; border-radius:15px; grid-column: 1/-1;'>No recent adoption requests found.</p>";
+                return;
+            }
+
+            container.innerHTML = requests.map(req => {
+                // FIX: Ensure ID is a string before calling substring
+                const appId = String(req.adopt_appl_id); 
+                const status = req.adopt_appl_status || "Pending";
+                const pet = req.stray_animal || { animal_name: "Unknown Pet", stray_animal_photolink: "" };
+
+                return `
+                <div class="status-card">
+                    <img src="${pet.stray_animal_photolink || 'https://via.placeholder.com/100'}" alt="Pet">
+                    <div class="status-content">
+                        <h4 style="margin:0; color:#333;">${pet.animal_name}</h4>
+                        <div class="badge ${status.toLowerCase()}">${status}</div>
+                        <p style="font-size:10px; color:#94a3b8; margin-top:10px;">
+                            ID: #${appId.substring(0,8).toUpperCase()}
+                        </p>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        async function loadNGOs() {
+            const container = document.getElementById("ngoList");
+            const { data: ngos, error } = await sb.from("ngo").select("*");
+            if (error || !ngos.length) {
+                container.innerHTML = "<p>No NGOs registered yet.</p>";
+                return;
+            }
+            container.innerHTML = ngos.map(ngo => `
+                <div class="ngo-card">
+                    <h3>${ngo.ngo_name}</h3>
+                    <div class="contact-info"><i class="fa-solid fa-location-dot"></i><span>${ngo.ngo_address}</span></div>
+                    <div class="contact-info"><i class="fa-solid fa-envelope"></i><span>${ngo.ngo_email}</span></div>
+                    ${ngo.ngo_office_phone ? `<div class="contact-info"><i class="fa-solid fa-mobile-screen"></i><span>${ngo.ngo_office_phone}</span></div>` : ''}
+                    ${ngo.ngo_website ? `<div class="contact-info"><i class="fa-solid fa-globe"></i><a href="${ngo.ngo_website}" target="_blank">Visit Website</a></div>` : ''}
+                    
+                    <div class="reg-no">Reg No: ${ngo.ngo_registration_no}</div>
+                    <button class="donate-btn" onclick="viewNGO('${ngo.ngo_id}')">
+                        <i class="fa-solid fa-heart"></i> View & Donate
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function viewNGO(ngoId) { window.location.href = `ngo-details.html?ngo_id=${ngoId}`; }
+        function logout() { localStorage.clear(); window.location.href = "login.html"; }
+    </script>
+</body>
+</html>

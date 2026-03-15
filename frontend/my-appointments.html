@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings - Pet Connect</title>
+    <link rel="stylesheet" href="style.css"> 
+        <link rel="stylesheet" href="../styles/my-appointments.css"> 
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/my-appointments.js"></script>
+
+    <style>
+      
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo"> PET CONNECT
+        </div>
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html" class="active">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-area" onclick="window.location.href='edit-user.html'" style="cursor: pointer;">
+                <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()" style="color: #ef4444; cursor: pointer;"></i>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="booking-header">
+            <div>
+                <h2 style="font-weight: 700; color: #1e293b; margin: 0;">My Appointments</h2>
+                <p style="color: #64748b; font-size: 0.9rem; margin: 5px 0 0 0;">Track your scheduled veterinary visits.</p>
+            </div>
+            <div class="header-actions">
+                <button onclick="window.location.href='vet.html'" class="btn-green" style="font-size: 0.8rem; padding: 8px 20px;">+ Book New</button>
+                <i class="fa-solid fa-xmark close-page-btn" onclick="window.location.href='vet.html'" title="Back to Vet"></i>
+            </div>
+        </div>
+
+        <div id="bookingList">
+            <p style="text-align: center; color: #64748b; padding-top: 50px;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Retrieving appointments...
+            </p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Adoption - Pet Connect</title>
+
+    <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="../styles/request-adoption.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+        <script src="../backend/request-adoption.js"></script>
+
+
+
+    <style>
+      
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo"> PET CONNECT
+        </div>
+        <nav>
+            <a href="./user-dashboard.html">Home</a>
+            <a href="./adopt.html" class="active">Adopt</a>
+            <a href="./lost-found.html">Lost & Found</a>
+            <a href="./vet.html">Vet</a>
+            <a href="./ngo.html">NGO</a>
+        </nav>
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='./notification.html'">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='./edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="form-card">
+            <i class="fa-solid fa-xmark close-btn" id="closeBtn" title="Cancel and go back"></i>
+
+            <h2 style="margin-top: 0; color: #1e293b; text-align: center;">Adoption Request</h2>
+
+            <div id="alreadySubmittedMsg">
+                <i class="fa-solid fa-circle-info"></i> You have already submitted a request for this pet.
+            </div>
+
+            <img id="petImg" class="pet-preview" src="https://via.placeholder.com/600x220?text=Loading...">
+            
+            <div class="info-box">
+                <strong>Requesting for:</strong> <span id="petName">Loading...</span>
+            </div>
+
+            <label style="font-weight:600; color:#475569; font-size: 14px;">Message for the NGO</label>
+            <textarea id="message" rows="4" placeholder="Briefly describe why you want to adopt this pet..."></textarea>
+
+            <button id="submitBtn">
+                <i class="fa-solid fa-paper-plane"></i> Submit Request
+            </button>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+       
+    </script>
+</body>
+</html>

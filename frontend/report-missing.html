@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Missing Pet - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="../styles/report-missing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+    <script src="../backend/report-missing.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo"> PET CONNECT
+        </div>
+
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html" class="active">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="container">
+            <i class="fa-solid fa-xmark close-btn" onclick="window.location.href='lost-found.html'" title="Cancel" style="cursor:pointer; float:right; font-size: 1.5rem;"></i>
+
+            <h2 style="margin-top:0;">📢 Report Missing Pet</h2>
+            
+            <form id="missingForm">
+                <label>Pet Name</label>
+                <input type="text" id="name" placeholder="What is your pet's name?" required>
+
+                <div style="display:flex; gap:15px; margin: 15px 0;">
+                    <div style="flex:1;">
+                        <label>Species</label>
+                        <select id="species" required style="width:100%; padding:10px;">
+                            <option value="">Select Species</option>
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;">
+                        <label>Gender</label>
+                        <select id="gender" style="width:100%; padding:10px;">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Breed</label>
+                <input type="text" id="breed" placeholder="e.g. Beagle or Indie">
+
+                <label>Distinguishing Marks / Wearing</label>
+                <input type="text" id="wearing" placeholder="e.g. Red collar, blue harness">
+
+                <label>Last Seen Location</label>
+                <input type="text" id="location" placeholder="Area where pet went missing" required>
+
+                <label>Date & Time Missing</label>
+                <input type="datetime-local" id="lastSeen" required>
+
+                <label>Pet Photo</label>
+                <div class="preview" style="margin: 10px 0;">
+                    <img id="imagePreview" style="max-width: 100%; height: 200px; display: none; border-radius: 10px; object-fit: cover;">
+                </div>
+                <input type="file" id="photo" accept="image/*" required>
+
+                <label>Status</label>
+                <select id="status">
+                    <option value="missing">Still Missing</option>
+                    <option value="found">Found (Update Report)</option>
+                </select>
+
+                <button type="submit" id="submitBtn" class="btn-submit">Submit Missing Report</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="main-footer" style="text-align: center; padding: 20px; color: #64748b;">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

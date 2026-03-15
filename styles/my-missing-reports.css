@@ -1,0 +1,134 @@
+ /* Profile Circle Styling */
+        .profile-trigger {
+            width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+            cursor: pointer; border: 2px solid #e2e8f0; transition: 0.3s;
+            background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .profile-trigger img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .logout-icon { color: #ef4444; font-size: 1.2rem; cursor: pointer; transition: 0.2s; }
+
+        .content-wrapper { padding: 40px 5%; max-width: 1200px; margin: 100px auto 40px; }
+
+        /* Page Header with X Button */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            border-left: 5px solid #3b82f6;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .close-page-btn {
+            font-size: 24px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 5px;
+        }
+        .close-page-btn:hover { color: #ef4444; transform: scale(1.1); }
+
+        /* STRICT GRID FIX */
+        #petContainer { 
+            display: grid !important; 
+            grid-template-columns: repeat(3, 1fr) !important; 
+            gap: 25px !important; 
+            width: 100% !important;
+            align-items: stretch !important;
+        }
+
+        /* Tablet: 2 columns */
+        @media (max-width: 1024px) {
+            #petContainer { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        /* Mobile: 1 column */
+        @media (max-width: 650px) {
+            #petContainer { grid-template-columns: 1fr !important; }
+            .close-page-btn { position: absolute; top: 0; right: 0; }
+        }
+
+        /* PET CARD */
+        .pet-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            display: flex !important;
+            flex-direction: column !important;
+            transition: 0.3s;
+            border: 1px solid #eef2f6;
+            width: 100%;
+        }
+        .pet-card:hover { transform: translateY(-5px); }
+
+        .pet-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .pet-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* RESPONSES SECTION */
+        .responses-container {
+            margin-top: auto; /* Pushes feedback to the bottom of the content area */
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .responses-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .responses-list {
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+
+        .response-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        .response-item:last-child { border: none; }
+        .response-item small { color: #94a3b8; display: block; margin-top: 4px; }
+
+        .btn-found {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #10b981;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-found:hover { background: #059669; }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .status-found { background: #dcfce7; color: #15803d; }
+        .status-missing { background: #fee2e2; color: #b91c1c; }

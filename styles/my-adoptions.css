@@ -1,0 +1,79 @@
+   :root { --primary: #3b82f6; --success: #10b981; --bg: #f8fafc; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); }
+        
+        .profile-trigger {
+            width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+            cursor: pointer; border: 2px solid #e2e8f0; transition: 0.3s;
+            background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .profile-trigger img { width: 100%; height: 100%; object-fit: cover; }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .logout-icon { color: #ef4444; font-size: 1.2rem; cursor: pointer; transition: 0.2s; }
+
+        .content-wrapper { padding: 40px 5%; max-width: 1200px; margin: 100px auto 40px; }
+
+        /* Header with Close Icon */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .close-page-btn {
+            font-size: 24px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 5px;
+        }
+        .close-page-btn:hover { color: #ef4444; transform: scale(1.1); }
+
+        /* THE STRICTOR GRID FIX */
+        #requestsContainer { 
+            display: grid !important; 
+            grid-template-columns: repeat(3, 1fr) !important; 
+            gap: 25px !important; 
+            width: 100% !important;
+            align-items: start !important;
+        }
+
+        @media (max-width: 1024px) {
+            #requestsContainer { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 650px) {
+            #requestsContainer { grid-template-columns: 1fr !important; }
+        }
+        
+        .card { 
+            background: white; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); 
+            border: 1px solid #e2e8f0; 
+            display: flex !important; 
+            flex-direction: column !important; 
+            transition: 0.3s; 
+            position: relative;
+            max-width: 380px; 
+            width: 100%;
+        }
+
+        .pet-photo { width: 100%; height: 230px; object-fit: cover; background: #e2e8f0; border-bottom: 1px solid #f1f5f9; }
+        .card-content { padding: 20px; flex-grow: 1; }
+        .pet-info h3 { margin: 0 0 5px 0; color: #1e293b; font-size: 18px; }
+        .ngo-info { color: var(--primary); font-weight: 700; font-size: 12px; margin-bottom: 8px; display: block; text-transform: uppercase; }
+        .status-box { font-size: 13px; color: #64748b; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+
+        .btn-group { padding: 15px 20px 20px; display: flex; flex-direction: column; gap: 10px; background: #fafafa; }
+        .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .btn { width: 100%; padding: 10px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 12px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; box-sizing: border-box; }
+        
+        .btn-status { background: #f1f5f9; color: #475569; cursor: default; }
+        .btn-approve { background: var(--primary); color: white; }
+        .btn-vet { background: var(--success); color: white; }
+        .btn-ngo { background: white; color: var(--primary); border: 1.5px solid var(--primary); }

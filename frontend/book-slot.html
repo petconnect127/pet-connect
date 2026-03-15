@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Appointment Slot - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="../styles/book-slot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="../backend/book-slot.js" defer></script>
+
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+        
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html" class="active">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()" style="cursor:pointer; margin-left:15px; color:#64748b;"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="booking-container">
+            <i class="fa-solid fa-circle-xmark close-booking" title="Cancel" onclick="window.location.href='vet.html'"></i>
+
+            <div class="header">
+                <i class="fa-solid fa-calendar-check" style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"></i>
+                <h2>Choose a Time Slot</h2>
+                <p id="petDisplay" style="color: #64748b; font-size: 14px;">Select an available time for your visit</p>
+            </div>
+
+            <div class="date-picker">
+                <label style="display:block; margin-bottom:10px; font-weight:600; font-size: 14px;">Appointment Date:</label>
+                <input type="date" id="apptDate" class="date-input" onchange="fetchBookedSlots()">
+            </div>
+
+            <div id="slotsWrapper" class="slots-grid"></div>
+
+            <button id="bookBtn" class="btn-confirm" disabled onclick="submitBooking()">Confirm Booking Request</button>
+        </div>
+    </main>
+
+    <footer class="main-footer" style="text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 14px;">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+    <script>
+       
+    </script>
+</body>
+</html>

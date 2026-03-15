@@ -1,0 +1,69 @@
+ /* Profile Circle Styling from Dashboard */
+        .profile-trigger {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: 0.3s;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .profile-trigger:hover {
+            border-color: #22c55e;
+            transform: scale(1.05);
+        }
+        .profile-trigger img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logout-icon {
+            color: #ef4444;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .logout-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Vet Page Specifics */
+        .vet-page-container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 40px 7%; }
+        .vet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; padding: 20px 0; }
+        .vet-card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; display: flex; flex-direction: column; transition: 0.3s; position: relative; }
+        .vet-card:hover { transform: translateY(-5px); }
+        .vet-photo { width: 65px; height: 65px; border-radius: 12px; object-fit: cover; background: #f1f5f9; }
+        .day-tag { font-size: 10px; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 6px; margin-right: 4px; color: #64748b; background: #f8fafc; display: inline-block; margin-top: 4px; }
+        
+        .book-now { 
+            width: 100%; padding: 12px; border: none; border-radius: 10px; 
+            background: #22c55e; color: white; font-weight: 700; cursor: pointer; 
+            margin-top: auto; transition: 0.3s;
+        }
+        .book-now:hover { background: #16a34a; }
+
+        .my-reports-btn {
+            background: #f0f7ff;
+            color: #4a90e2;
+            padding: 10px 22px;
+            border: 1px solid #4a90e2;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .my-reports-btn:hover { background: #4a90e2; color: white; }

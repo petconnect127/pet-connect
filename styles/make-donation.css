@@ -1,0 +1,12 @@
+ :root { --primary: #22c55e; --bg: #eef2f6; --white: #ffffff; --slate: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .donation-card { background: var(--white); padding: 40px; border-radius: 24px; width: 100%; max-width: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header i { color: var(--primary); font-size: 50px; margin-bottom: 15px; }
+        .cash-notice { background: #f0fdf4; border: 1px solid #dcfce7; padding: 15px; border-radius: 12px; margin-bottom: 25px; font-size: 13px; color: #166534; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 700; color: #64748b; font-size: 12px; text-transform: uppercase; }
+        input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; font-size: 16px; }
+        .submit-btn { background: var(--primary); color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .submit-btn:hover { background: #16a34a; }
+        .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }

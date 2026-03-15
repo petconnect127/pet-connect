@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="../styles/user-dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+                <script src="../backend/user-dashboard.js"></script>
+
+
+    <style>
+       
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo"> PET CONNECT
+        </div>
+
+        <nav>
+            <a href="user-dashboard.html" class="active">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="openNotifications()" style="cursor:pointer; position:relative; font-size: 1.4rem;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" id="userProfilePhoto" alt="Profile">
+            </div>
+
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome Back, <span id="heroUsername">🐾</span></h1>
+            <p>Your pet journey continues here</p>
+            <div class="hero-buttons">
+                <button class="btn-green" onclick="window.location.href='adopt.html'">Adopt Now</button>
+                <button class="btn-white" onclick="window.location.href='./report-missing.html'">Report Missing</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2 style="text-align:center; margin: 40px 0 20px; font-size: 2rem; color: #333;">Our Services</h2>
+        
+        <div class="service-grid">
+            <div class="card">
+                <div class="card-body">
+                    <div style="font-size: 2.5rem; color: #22c55e; margin-bottom: 15px;"><i class="fa-solid fa-heart"></i></div>
+                    <h3>Adopt Pet</h3>
+                    <div style="margin: 15px 0;"><img src="./images/adopt.jpg" style="width:100%; border-radius:10px; height:150px; object-fit:cover;"></div>
+                    <button class="btn-primary" onclick="window.location.href='adopt.html'">View</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div style="font-size: 2.5rem; color: #3b82f6; margin-bottom: 15px;"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3>Lost & Found</h3>
+                    <div style="margin: 15px 0;"><img src="./images/lost and found.jpg" style="width:100%; border-radius:10px; height:150px; object-fit:cover;"></div>
+                    <button class="btn-primary" style="background:#3b82f6;" onclick="window.location.href='lost-found.html'">View</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div style="font-size: 2.5rem; color: #FF9800; margin-bottom: 15px;"><i class="fa-solid fa-user-doctor"></i></div>
+                    <h3>Vet Services</h3>
+                    <div style="margin: 15px 0;"><img src="./images/vet.jpg" style="width:100%; border-radius:10px; height:150px; object-fit:cover;"></div>
+                    <button class="btn-primary" style="background:#FF9800;" onclick="window.location.href='vet.html'">View</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div style="font-size: 2.5rem; color: #f1c40f; margin-bottom: 15px;"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3>NGO</h3>
+                    <div style="margin: 15px 0;"><img src="./images/donate.jpg" style="width:100%; border-radius:10px; height:150px; object-fit:cover;"></div>
+                    <button class="btn-primary" style="background:#f1c40f;" onclick="window.location.href='ngo.html'">View</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+        <p class="made-with">
+            Made with <i class="fa-solid fa-heart" style="color:red;"></i> for pets
+        </p>
+    </footer>
+
+    <script>
+     </script>
+</body>
+</html>

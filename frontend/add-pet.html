@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Pet - NGO Portal</title>
+        <link rel="stylesheet" href="../styles/add-pet.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+        <script src="../backend/add-pet.js" defer></script>
+
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-paw"></i> PET CONNECT <span>(NGO PORTAL)</span></div>
+        <nav class="nav-links">
+            <a href="./ngo-dashboard.html">Dashboard</a>
+            <a href="pet-list.html" class="active">Pet Inventory</a>
+            <a href="./adoption-requests.html">Adoptions</a>
+            <img src="" id="navProfilePhoto" class="profile-trigger" alt="NGO" onclick="window.location.href='./edit-ngo.html'">
+            <a href="#" onclick="logout()" style="color: #ef4444; font-size: 18px; margin-left: 20px;"><i class="fa-solid fa-power-off"></i></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="" id="sidebarPhoto" class="profile-img-large" alt="NGO">
+                <h3 class="ngo-name" id="ngoName">Loading...</h3>
+                <p class="ngo-email" id="ngoEmail">Contact Loading...</p>
+
+                <button class="menu-btn" onclick="goTo('./ngo-dashboard.html')"><i class="fa-solid fa-chart-line"></i> Overview</button>
+                <button class="menu-btn active"><i class="fa-solid fa-dog"></i> My Pets</button>
+                <button class="menu-btn" onclick="goTo('./adoption-requests.html')"><i class="fa-solid fa-file-signature"></i> Adoption Requests</button>
+                <button class="menu-btn" onclick="goTo('adoption-history.html')"><i class="fa-solid fa-history"></i> Adoption History</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="form-header">
+                <h2><i class="fa-solid fa-circle-plus" style="color: var(--green);"></i> Add New Pet for Adoption</h2>
+            </div>
+
+            <form id="petForm">
+                <label>Animal Details</label>
+                <input type="text" id="name" placeholder="Animal Name (e.g. Buddy)" required>
+                <input type="text" id="breed" placeholder="Breed (e.g. Indie, Persian Cat)">
+
+                <div style="display:flex; gap:15px;">
+                    <div style="flex:1">
+                        <label>Species</label>
+                        <select id="species">
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div style="flex:1">
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:15px;">
+                    <div style="flex:1;">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <div style="flex:1;">
+                        <label>Age (Auto-calculated)</label>
+                        <input type="number" id="age" readonly placeholder="Age will appear here">
+                    </div>
+                </div>
+
+                <label>Current Location / Branch</label>
+                <div class="location-wrapper">
+                    <input type="text" id="location_address" placeholder="Specify Area (e.g. Kothrud Shelter)" style="margin-bottom:0;" required>
+                    <button type="button" class="loc-btn" onclick="detectLocation()" title="Capture GPS">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </button>
+                </div>
+                <input type="hidden" id="animal_lat">
+                <input type="hidden" id="animal_lng">
+
+                <label>Medical Information & Weight</label>
+                <input type="number" step="0.1" id="weight" placeholder="Weight (in kg)">
+                <textarea id="medical" placeholder="Medical conditions, disabilities, or special needs..." rows="3"></textarea>
+                <textarea id="vaccination" placeholder="Vaccination history (e.g. Anti-Rabies, DHPP)..." rows="2"></textarea>
+
+                <label>Availability Status</label>
+                <select id="status">
+                    <option value="not adopted">Available for Adoption</option>
+                    <option value="adopted">Already Adopted</option>
+                </select>
+
+                <label>Pet Profile Photo</label>
+                <div class="preview">
+                    <img id="imagePreview">
+                </div>
+                <input type="file" id="photo" accept="image/*" required>
+
+                <button type="submit" class="submit-btn">Register Pet & Publish</button>
+            </form>
+        </main>
+    </div>
+
+    <footer>
+        <p>©2026 Pet Connect NGO Portal. All Rights Reserved</p>
+    </footer>
+
+    <script>
+        
+    </script>
+</body>
+</html>

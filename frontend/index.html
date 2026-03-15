@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Home - Pet Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="./images/logo.png" alt="Logo">
+        PET CONNECT
+    </div>
+    
+    <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="#" onclick="goLogin()">Adopt</a>
+        <a href="#" onclick="goLogin()">Lost & Found</a>
+        <a href="#" onclick="goLogin()">Vet</a>
+        <a href="#" onclick="goLogin()">Ngo</a>
+    </nav>
+
+    <div class="nav-actions">
+        <i class="fa-solid fa-bell"></i>
+        <a href="login.html" class="login-btn">Login</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Find Your Perfect Pet</h1>
+        <p>Connecting loving homes with <br> furry friends in need</p>
+        <div class="hero-buttons">
+            <button class="btn-green" onclick="goLogin()">Adopt Now</button>
+            <button class="btn-white" onclick="goLogin()">Report Missing</button>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <h2>Our Services</h2>
+    <p class="section-sub">Explore our services designed to help pets find their forever homes.</p>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Adopt pet</h3>
+            <div class="card-img">
+                <img src="./images/adopt.jpg">
+            </div>
+            <button class="btn-card green" onclick="goLogin()">View</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3>Lost & Found</h3>
+            <div class="card-img">
+                <img src="./images/lost and found.jpg">
+            </div>
+            <button class="btn-card blue" onclick="goLogin()">View</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <h3>Vet Services</h3>
+            <div class="card-img">
+                <img src="./images/vet.jpg">
+            </div>
+            <button class="btn-card orange" onclick="goLogin()">View</button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <h3>Ngo</h3>
+            <div class="card-img">
+                <img src="./images/donate.jpg">
+            </div>
+            <button class="btn-card yellow" onclick="goLogin()">View</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="why-choose">
+    <h2>Why Choose Pet Connect?</h2>
+    <p class="section-sub">We care about connecting pets with loving homes.</p>
+
+    <div class="features-grid">
+        <div class="feature-box">
+            <i class="fa-solid fa-circle-check green-icon"></i>
+            <div class="text">
+                <h4>Verified Listings</h4>
+                <p>We ensure all pets listed are from verified shelters.</p>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-heart red-icon"></i>
+            <div class="text">
+                <h4>Caring Environment</h4>
+                <p>Creating loving matches between pets and owners.</p>
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-plus-circle blue-icon"></i>
+            <div class="text">
+                <h4>Safety & Support</h4>
+                <p>Support resources for missing pets and veterinary care.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <p>©2026 Pet Connect. All Rights Reserved</p>
+    <p class="made-with">Made with <i class="fa-solid fa-heart" style="color:red;"></i> for pets</p>
+</footer>
+
+<script>
+function goLogin(){
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

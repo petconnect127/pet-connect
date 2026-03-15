@@ -1,0 +1,33 @@
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+padding:40px;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+}
+
+.notification{
+background:white;
+padding:15px;
+border-radius:8px;
+margin-bottom:10px;
+box-shadow:0 3px 8px rgba(0,0,0,0.05);
+cursor:pointer;
+}
+
+.unread{
+border-left:5px solid red;
+}
+
+.read{
+border-left:5px solid green;
+}
+
+.time{
+font-size:12px;
+color:#777;
+}

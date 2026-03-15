@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pet Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body { background: var(--light-blue-bg, #f8fafc); display: flex; flex-direction: column; min-height: 100vh; margin: 0; }
+        
+        .auth-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .input-group input:focus { 
+            border-color: var(--primary-blue, #3b82f6); 
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1); 
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary-blue, #3b82f6);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+
+        #loginMessage { margin-top: 15px; font-size: 14px; min-height: 20px; font-weight: 500; }
+        
+        /* Navbar Helper if style.css is missing them */
+        .navbar { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-weight: bold; display: flex; align-items: center; gap: 10px; color: #1e293b; }
+        .logo img { height: 35px; }
+        nav a { text-decoration: none; margin-left: 20px; color: #64748b; font-weight: 500; }
+        
+        .main-footer { text-align: center; padding: 30px; color: #94a3b8; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><img src="./images/logo.png" alt="Logo"> PET CONNECT</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2 style="color: #1e293b; margin-bottom: 8px;">Welcome Back</h2>
+            <p style="color: #64748b; margin-bottom: 30px;">Login to manage your pet activities</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email Address" autocomplete="username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+
+            <p id="loginMessage"></p>
+            
+            <p style="margin-top:30px; font-size:14px; color:#64748b;">
+                Don't have an account? <a href="signup.html" style="color: #3b82f6; font-weight: 700; text-decoration: none;">Sign Up</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+        <div class="made-with">Made with <i class="fa-solid fa-heart" style="color:#ef4444;"></i> for pets</div>
+    </footer>
+
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        // Constants for Supabase connection
+        const supabase = createClient("https://wckrphcrylyzycmrfgra.supabase.co", "sb_publishable_8XwWwSVu2FFlOrEYElt66w_vjfnpzMC");
+
+        const form = document.getElementById("loginForm");
+        const msg = document.getElementById("loginMessage");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            msg.style.color = "#3b82f6";
+            msg.innerText = "Verifying credentials...";
+
+            const email = form.email.value.trim();
+            const password = form.password.value;
+
+            try {
+                // 1. Check Animal Lover (User)
+                const { data:user, error:userErr } = await supabase.from("animal_lover")
+                    .select("*")
+                    .eq("animal_lover_email", email)
+                    .eq("animal_lover_password", password)
+                    .maybeSingle();
+                
+                if(user){
+                    localStorage.clear();
+                    localStorage.setItem("user_id", user.animal_lover_id);
+                    localStorage.setItem("role","user");
+                    window.location.href="user-dashboard.html";
+                    return;
+                }
+
+                // 2. Check Vet
+                const { data:vet, error:vetErr } = await supabase.from("vet")
+                    .select("*")
+                    .eq("vet_email", email)
+                    .eq("vet_password", password)
+                    .maybeSingle();
+
+                if(vet){
+                    localStorage.clear();
+                    localStorage.setItem("vet_id", vet.vet_id);
+                    localStorage.setItem("role","vet");
+                    window.location.href="vet-dashboard.html";
+                    return;
+                }
+
+                // 3. Check NGO
+                const { data:ngo, error:ngoErr } = await supabase.from("ngo")
+                    .select("*")
+                    .eq("ngo_email", email)
+                    .eq("ngo_password", password)
+                    .maybeSingle();
+
+                if(ngo){
+                    localStorage.clear();
+                    localStorage.setItem("ngo_id", ngo.ngo_id);
+                    localStorage.setItem("role","ngo");
+                    window.location.href="ngo-dashboard.html";
+                    return;
+                }
+
+                // If no role matches
+                msg.style.color = "#dc2626";
+                msg.innerText = "Invalid email or password";
+
+            } catch (err) {
+                console.error("Login Error:", err);
+                msg.style.color = "#dc2626";
+                msg.innerText = "An unexpected error occurred. Please try again.";
+            }
+        });
+    </script>
+</body>
+</html>

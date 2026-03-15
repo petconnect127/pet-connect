@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Details - Pet Connect</title>
+
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="../styles/pet-details.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/pet-details.js"></script>
+
+
+    <style>
+       
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+        
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html" class="active">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="pet-card">
+            <i class="fa-solid fa-xmark close-btn" onclick="window.location.href='adopt.html'" title="Back to Adopt"></i>
+
+            <div class="pet-header">
+                <h2 id="name">Loading Pet...</h2>
+                <span id="statusBadge" style="padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: bold;"></span>
+            </div>
+
+            <img id="photo" class="pet-photo-large" src="https://via.placeholder.com/800x450">
+
+            <div class="info-grid">
+                <div class="info-item"><strong>Breed</strong><span id="breed"></span></div>
+                <div class="info-item"><strong>Species</strong><span id="species"></span></div>
+                <div class="info-item"><strong>Gender</strong><span id="gender"></span></div>
+                <div class="info-item"><strong>Age</strong><span id="age"></span></div>
+                <div class="info-item"><strong>Weight</strong><span id="weight"></span></div>
+                <div class="info-item"><strong>DOB</strong><span id="dob"></span></div>
+                <div class="info-item"><strong>Medical History</strong><span id="medical"></span></div>
+                <div class="info-item"><strong>Vaccination</strong><span id="vaccination"></span></div>
+            </div>
+
+            <button id="adoptBtn"><i class="fa-solid fa-heart"></i> Request Adoption</button>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+        <div class="made-with">Made with <i class="fa-solid fa-heart" style="color:red;"></i> for pets</div>
+    </footer>
+
+    <script>
+        
+    </script>
+</body>
+</html>

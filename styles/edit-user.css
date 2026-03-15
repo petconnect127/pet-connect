@@ -1,0 +1,67 @@
+   :root { --primary: #22c55e; --bg: #f4f6fb; --slate: #1e293b; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* WIDER CONTAINER */
+        .edit-container { 
+            max-width: 650px; /* Increased from 500px to 650px */
+            width: 90%;
+            margin: 40px auto; 
+            background: white; 
+            padding: 50px; /* Increased padding for a more spacious feel */
+            border-radius: 24px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            position: relative;
+            flex: 1;
+        }
+
+        /* Profile & Navbar Consistency */
+        .profile-trigger {
+            width: 40px; height: 40px; border-radius: 50%; 
+            cursor: pointer; border: 2px solid #e2e8f0; transition: 0.3s;
+            background: #f8fafc; display: flex; align-items: center;
+            justify-content: center; overflow: hidden;
+        }
+        .profile-trigger img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .logout-icon { color: #ef4444; font-size: 1.2rem; cursor: pointer; transition: 0.2s; }
+
+        .close-btn {
+            position: absolute; top: 25px; right: 30px;
+            font-size: 1.8rem; color: #94a3b8; text-decoration: none;
+            transition: 0.3s; line-height: 1;
+        }
+        .close-btn:hover { color: #ef4444; transform: scale(1.1); }
+
+        .profile-upload { text-align: center; margin-bottom: 35px; position: relative; }
+        .avatar-wrapper { position: relative; display: inline-block; }
+        #previewPhoto { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid #f1f5f9; background: #eee; }
+        
+        .upload-btn-wrapper { position: absolute; bottom: 8px; right: 8px; }
+        .upload-btn-wrapper label { 
+            background: var(--primary); color: white; width: 38px; height: 38px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .form-group { margin-bottom: 25px; text-align: left; }
+        label { display: block; font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        input { width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1); }
+        input:disabled { background: #f8fafc; color: #94a3b8; border-color: #f1f5f9; }
+
+        .save-btn { 
+            background: var(--primary); color: white; border: none; width: 100%; 
+            padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; 
+            transition: 0.3s; font-size: 17px; margin-top: 15px;
+        }
+        .save-btn:hover { background: #16a34a; transform: translateY(-1px); }
+        
+        #msg { text-align: center; margin-top: 20px; font-size: 15px; font-weight: 600; }

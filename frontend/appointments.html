@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Appointments - Pet Connect</title>
+            <link rel="stylesheet" href="../styles/appointments.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+            <script src="../backend/appointments.js"></script>
+
+    <style>
+          </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-house-chimney-medical"></i> PET CONNECT <span>(VET)</span></div>
+        <nav class="nav-links">
+            <a href="vet-dashboard.html">Dashboard</a>
+            <a href="appointments.html" class="active">Appointments</a>
+            <a href="patient-records.html">Patient Records</a>
+            <img src="" id="navProfilePhoto" class="profile-trigger" alt="Profile" onclick="window.location.href='edit-vet.html'">
+            <a href="#" onclick="logout()" style="color: #ef4444; font-size: 18px;"><i class="fa-solid fa-power-off"></i></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="" id="sidebarPhoto" class="profile-img-large" alt="Doctor">
+                <h3 class="vet-name" id="vetName">Loading...</h3>
+                <p class="vet-spec" id="vetSpec">Specialist</p>
+
+                <button class="menu-btn" onclick="window.location.href='vet-dashboard.html'"><i class="fa-solid fa-grid-2"></i> Overview</button>
+                <button class="menu-btn active"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+                <button class="menu-btn" onclick="window.location.href='patient-records.html'"><i class="fa-solid fa-paw"></i> My Patients</button>
+                <button class="menu-btn" onclick="window.location.href='edit-vet.html'"><i class="fa-solid fa-sliders"></i> Clinic Settings</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 style="margin:0;">Appointment Management</h2>
+                <div style="background:white; padding:8px 15px; border-radius:10px; border:1px solid #e2e8f0; display:flex; align-items:center;">
+                    <i class="fa-solid fa-magnifying-glass" style="color:#94a3b8"></i>
+                    <input type="text" id="search" placeholder="Search pet or owner..." onkeyup="filter()" style="border:none; outline:none; margin-left:10px; font-size:14px;">
+                </div>
+            </div>
+
+            <div class="card-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Schedule</th>
+                            <th>Pet & Medical Bio</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentBody">
+                        <tr><td colspan="5" style="text-align:center; padding:40px; color:#94a3b8;">Loading records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="bioModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalPetName" style="margin-top:0; color:var(--secondary);"></h3>
+            <hr border="0" style="height:1px; background:#eee; margin:15px 0;">
+            <div id="modalDetails" style="font-size:14px; line-height:1.6; color:#475569;"></div>
+            <button onclick="closeModal()" style="margin-top:20px; width:100%; padding:12px; border-radius:8px; border:none; background:var(--primary); color:white; cursor:pointer; font-weight:bold;">Close Bio</button>
+        </div>
+    </div>
+
+    <script>
+        
+    </script>
+</body>
+</html>

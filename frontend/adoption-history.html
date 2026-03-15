@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adoption History - Pet Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #1e293b;
+            --bg: #eef2f6;
+            --white: #ffffff;
+            --green: #22c55e;
+            --red: #ef4444;
+            --orange: #f59e0b;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: var(--secondary); }
+
+        /* HEADER */
+        .navbar {
+            background: var(--white); height: 70px; display: flex;
+            align-items: center; justify-content: space-between;
+            padding: 0 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        }
+        .logo { font-weight: bold; font-size: 22px; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+        .logo i { color: var(--primary); }
+        .logo span { color: var(--primary); font-size: 14px; font-weight: 500; }
+        
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { text-decoration: none; color: #64748b; margin-left: 30px; font-weight: 500; transition: 0.3s; }
+        .nav-links a.active { color: var(--primary); }
+        
+        .profile-trigger {
+            width: 40px; height: 40px; border-radius: 50%; 
+            object-fit: cover; margin-left: 30px; cursor: pointer;
+            border: 2px solid #e2e8f0;
+        }
+
+        .container { display: flex; margin-top: 90px; padding: 20px 40px; gap: 30px; max-width: 1400px; margin-left: auto; margin-right: auto; }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; flex-shrink: 0; }
+        .profile-card {
+            background: var(--white); border-radius: 15px; padding: 30px 20px;
+            text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .profile-img-large { width: 90px; height: 90px; border-radius: 20px; object-fit: cover; margin-bottom: 15px; border: 1px solid #e2e8f0; }
+        .ngo-name { font-size: 18px; font-weight: bold; margin: 0; text-transform: uppercase; }
+        .ngo-email { color: #64748b; font-size: 12px; margin: 5px 0 25px 0; word-break: break-all; }
+
+        .menu-btn {
+            display: flex; align-items: center; gap: 12px; width: 100%;
+            padding: 12px 15px; margin-bottom: 8px; border: none;
+            background: none; border-radius: 10px; cursor: pointer;
+            color: #64748b; font-weight: 500; transition: 0.2s;
+        }
+        .menu-btn.active { background: var(--primary); color: white; }
+        .menu-btn:hover:not(.active) { background: #f1f5f9; color: var(--primary); }
+
+        /* MAIN CONTENT */
+        .main-content { flex-grow: 1; }
+        
+        .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .history-card {
+            background: var(--white); border-radius: 15px; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .history-card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .card-body h3 { margin: 0 0 12px 0; font-size: 18px; color: var(--secondary); }
+        .card-body p { margin: 6px 0; font-size: 14px; color: #64748b; }
+        
+        .status-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 20px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; margin-top: 10px;
+        }
+        .status-approved { background: #f0fdf4; color: var(--green); }
+        .status-rejected { background: #fef2f2; color: var(--red); }
+        .status-pending { background: #fffbeb; color: var(--orange); }
+
+        footer { text-align: center; padding: 40px; color: #94a3b8; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-paw"></i> PET CONNECT <span>(NGO PORTAL)</span></div>
+        <nav class="nav-links">
+            <a href="./ngo-dashboard.html">Dashboard</a>
+            <a href="./pet-list.html">Pet Inventory</a>
+            <a href="./adoption-requests.html">Adoptions</a>
+            <img src="" id="navProfilePhoto" class="profile-trigger" alt="NGO" onclick="window.location.href='./edit-ngo.html'">
+            <a href="#" onclick="logout()" style="color: #ef4444; font-size: 18px; margin-left: 20px;"><i class="fa-solid fa-power-off"></i></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="" id="sidebarPhoto" class="profile-img-large" alt="NGO">
+                <h3 class="ngo-name" id="ngoName">Loading...</h3>
+                <p class="ngo-email" id="ngoEmail">Contact Loading...</p>
+
+                <button class="menu-btn" onclick="goTo('./ngo-dashboard.html')"><i class="fa-solid fa-chart-line"></i> Overview</button>
+                <button class="menu-btn" onclick="goTo('pet-list.html')"><i class="fa-solid fa-dog"></i> My Pets</button>
+                <button class="menu-btn" onclick="goTo('./adoption-requests.html')"><i class="fa-solid fa-file-signature"></i> Adoption Requests</button>
+                <button class="menu-btn active"><i class="fa-solid fa-history"></i> Adoption History</button>
+                <button class="menu-btn" onclick="goTo('./donations.html')"><i class="fa-solid fa-hand-holding-heart"></i> Donations</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h2 style="margin-top:0; margin-bottom: 25px;">Adoption History</h2>
+            <div class="history-grid" id="historyGrid">
+                </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>©2026 Pet Connect NGO Portal. All Rights Reserved</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const ngoId = localStorage.getItem("ngo_id");
+            if(!ngoId) { window.location.href="./login.html"; return; }
+
+            // Profile info for Sidebar
+            const { data:ngo } = await sb.from("ngo").select("*").eq("ngo_id", ngoId).maybeSingle();
+            if(ngo){
+                document.getElementById("ngoName").innerText = ngo.ngo_name || "Pet NGO";
+                document.getElementById("ngoEmail").innerText = ngo.ngo_email;
+                const avatar = ngo.ngo_photo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(ngo.ngo_name || 'NGO')}&background=3b82f6&color=fff`;
+                document.getElementById("sidebarPhoto").src = avatar;
+                document.getElementById("navProfilePhoto").src = avatar;
+            }
+
+            fetchHistory(ngoId);
+        });
+
+        async function fetchHistory(ngoId) {
+            const grid = document.getElementById("historyGrid");
+
+            // Fetching adoptions with joined data
+            const { data: adoptions, error } = await sb
+                .from("adoption")
+                .select(`
+                    *,
+                    stray_animal!inner(*),
+                    animal_lover(*)
+                `)
+                .eq("stray_animal.ngo_id", ngoId)
+                .order("adoption_date", { ascending: false });
+
+            if (error) {
+                console.error("History Error:", error);
+                return;
+            }
+
+            if (!adoptions || adoptions.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; background:white; padding:40px; border-radius:15px; text-align:center; color:#64748b;">
+                    <i class="fa-solid fa-clock-rotate-left" style="font-size:40px; margin-bottom:15px; opacity:0.3;"></i>
+                    <p>No processed adoptions in your history yet.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = "";
+            adoptions.forEach(a => {
+                const pet = a.stray_animal;
+                const user = a.animal_lover;
+                
+                let statusClass = "status-pending";
+                if(a.status === "approved") statusClass = "status-approved";
+                if(a.status === "rejected") statusClass = "status-rejected";
+
+                const card = document.createElement("div");
+                card.className = "history-card";
+                card.innerHTML = `
+                    <img src="${pet.stray_animal_photolink || 'https://via.placeholder.com/300'}" alt="${pet.animal_name}">
+                    <div class="card-body">
+                        <h3>${pet.animal_name}</h3>
+                        <p><i class="fa-solid fa-user" style="width:20px"></i> <b>Adopter:</b> ${user?.animal_lover_name || "Unknown"}</p>
+                        <p><i class="fa-solid fa-envelope" style="width:20px"></i> <b>Email:</b> ${user?.animal_lover_email || "-"}</p>
+                        <p><i class="fa-solid fa-calendar-day" style="width:20px"></i> <b>Date:</b> ${new Date(a.adoption_date).toLocaleDateString() || "-"}</p>
+                        <span class="status-badge ${statusClass}">${a.status}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function goTo(page) { window.location.href = page; }
+        function logout() { localStorage.clear(); window.location.href = "./login.html"; }
+    </script>
+</body>
+</html>

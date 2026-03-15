@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Profile - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css"> 
+    <link rel="stylesheet" href="../styles/ngo-details.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+    <script src="../backend/ngo-details.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo">
+            PET CONNECT
+        </div>
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html" class="active">NGO</a>
+        </nav>
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            <div class="profile-trigger" onclick="window.location.href='edit-user.html'">
+                <img src="" id="userProfilePhoto" alt="Profile">
+            </div>
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div class="details-container">
+            <div id="loading" class="status-msg" style="text-align: center; padding: 50px;">
+                <i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>
+                Loading NGO Profile...
+            </div>
+
+            <div id="ngoContent" class="ngo-card" style="display: none; position: relative; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden;">
+                
+                <i class="fa-solid fa-circle-xmark" 
+                   onclick="window.location.href='ngo.html'" 
+                   style="position: absolute; top: 15px; right: 15px; font-size: 1.8rem; color: rgba(255,255,255,0.8); cursor: pointer; z-index: 10; transition: 0.3s;"
+                   onmouseover="this.style.color='#fff'" 
+                   onmouseout="this.style.color='rgba(255,255,255,0.8)'"></i>
+
+                <div class="ngo-banner" style="height: 160px; background: linear-gradient(135deg, #3b82f6, #1d4ed8);"></div>
+                
+                <div class="ngo-header" style="padding: 0 30px; display: flex; align-items: center; gap: 20px; margin-top: -55px;">
+                    <div class="ngo-logo-wrapper" style="background: white; padding: 5px; border-radius: 50%; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 110px; height: 110px;">
+                        <img id="ngoLogo" src="" alt="NGO Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                    </div>
+                    <div class="ngo-title-section" style="margin-top: 50px;">
+                        <span class="reg-no" style="font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Reg ID: <span id="ngoReg"></span></span>
+                        <h1 id="ngoName" style="margin: 5px 0; color: #1e293b; font-size: 1.8rem;"></h1>
+                    </div>
+                </div>
+
+                <div class="info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; padding: 30px;">
+                    <div class="info-box"><label style="font-weight:700; color:#64748b; font-size: 0.8rem; text-transform: uppercase;">Phone</label><p id="ngoPhone" style="margin: 5px 0; color: #334155;"></p></div>
+                    <div class="info-box"><label style="font-weight:700; color:#64748b; font-size: 0.8rem; text-transform: uppercase;">Landline</label><p id="ngoLandline" style="margin: 5px 0; color: #334155;"></p></div>
+                    <div class="info-box"><label style="font-weight:700; color:#64748b; font-size: 0.8rem; text-transform: uppercase;">Email</label><p id="ngoEmail" style="margin: 5px 0; color: #334155;"></p></div>
+                    <div class="info-box"><label style="font-weight:700; color:#64748b; font-size: 0.8rem; text-transform: uppercase;">Website</label><p style="margin: 5px 0;"><a id="ngoWebsite" target="_blank" href="#" style="color: #3b82f6; text-decoration: none;">Visit Site</a></p></div>
+                    <div class="info-box" style="grid-column: span 2;"><label style="font-weight:700; color:#64748b; font-size: 0.8rem; text-transform: uppercase;">Address</label><p id="ngoAddress" style="margin: 5px 0; color: #334155; line-height: 1.5;"></p></div>
+                </div>
+
+                <div class="donation-footer" style="text-align: center; padding: 40px 30px; background: #f8fafc; border-top: 1px solid #f1f5f9;">
+                    <p style="color:#64748b; margin-bottom: 25px; font-size: 0.95rem;">Help us support more animals in need through your kind donations.</p>
+                    <button class="donate-btn-large" id="mainDonateBtn" style="padding: 16px 50px; background: #22c55e; color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 1.1rem; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4); transition: 0.2s;">
+                        <i class="fa-solid fa-heart"></i> Donate to this NGO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer" style="text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 0.9rem;">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

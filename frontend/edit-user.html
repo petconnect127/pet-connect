@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Pet Connect</title>
+    
+    <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="../styles/edit-user.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="supabase.js"></script>
+        <script src="../backend/edit-user.js" defer></script>
+
+
+    <style>
+     
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="./images/logo.png" alt="Logo" style="height:50px !important;"> PET CONNECT
+        </div>
+
+        <nav>
+            <a href="user-dashboard.html">Home</a>
+            <a href="adopt.html">Adopt</a>
+            <a href="lost-found.html">Lost & Found</a>
+            <a href="vet.html">Vet</a>
+            <a href="ngo.html">NGO</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="bell" onclick="window.location.href='notification.html'" style="cursor:pointer; position:relative;">
+                🔔 <span id="notifCount" class="notif-count">0</span>
+            </div>
+            
+            <div class="profile-trigger">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" id="navProfilePhoto" alt="Profile">
+            </div>
+
+            <i class="fa-solid fa-power-off logout-icon" title="Logout" onclick="logout()"></i>
+        </div>
+    </header>
+
+    <div class="edit-container">
+        <a href="user-dashboard.html" class="close-btn" title="Cancel">&times;</a>
+
+        <form id="editProfileForm">
+            <h2 style="text-align: center; color: var(--slate); margin-bottom: 35px; font-weight: 700;">Edit Your Profile</h2>
+
+            <div class="profile-upload">
+                <div class="avatar-wrapper">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" id="previewPhoto">
+                    <div class="upload-btn-wrapper">
+                        <label for="fileInput"><i class="fa-solid fa-camera"></i></label>
+                        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewImage(this)">
+                    </div>
+                </div>
+                <p style="font-size: 13px; color: #64748b; margin-top: 12px;">Update your profile picture</p>
+            </div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="userName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="userEmail" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="userContact" placeholder="+1 234 567 890">
+            </div>
+
+            <button type="submit" class="save-btn" id="saveBtn">Save Changes</button>
+            <div id="msg"></div>
+        </form>
+    </div>
+
+    <footer class="main-footer">
+        <p>© 2026 Pet Connect. All Rights Reserved</p>
+        <p class="made-with">
+            Made with <i class="fa-solid fa-heart" style="color:red;"></i> for pets
+        </p>
+    </footer>
+
+    <script>
+       
+    </script>
+</body>
+</html>

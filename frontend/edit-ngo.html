@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - NGO</title>
+                <link rel="stylesheet" href="../styles/edit-ngo.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+                <script src="../backend/edit-ngo.js" defer></script>
+
+
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-paw"></i> PET CONNECT <span>(NGO PORTAL)</span></div>
+        <nav class="nav-links">
+            <a href="ngo-dashboard.html">Dashboard</a>
+            <a href="./pet-list.html">Pet Inventory</a>
+            <a href="adoption-requests.html">Adoptions</a>
+            <img src="" id="navProfilePhoto" class="profile-trigger" alt="NGO" onclick="location.reload()">
+            <a href="#" onclick="logout()" style="color: #ef4444; font-size: 18px; margin-left: 20px;"><i class="fa-solid fa-power-off"></i></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="" id="sidebarPhoto" class="profile-img-large" alt="NGO">
+                <h3 class="ngo-name-side" id="ngoNameDisplay">Loading...</h3>
+                <p style="color: #64748b; font-size: 12px; margin: 5px 0 25px 0;">NGO Settings</p>
+
+                <button class="menu-btn" onclick="window.location.href='ngo-dashboard.html'"><i class="fa-solid fa-chart-line"></i> Overview</button>
+                <button class="menu-btn" onclick="window.location.href='pet-list.html'"><i class="fa-solid fa-dog"></i> My Pets</button>
+                <button class="menu-btn" onclick="window.location.href='adoption-requests.html'"><i class="fa-solid fa-file-signature"></i> Adoption Requests</button>
+                <button class="menu-btn" onclick="window.location.href='adoption-history.html'"><i class="fa-solid fa-history"></i> Adoption History</button>
+                <button class="menu-btn" onclick="window.location.href='donations.html'"><i class="fa-solid fa-hand-holding-heart"></i> Donations</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="edit-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2 style="margin:0; color: var(--secondary);">Organization Profile</h2>
+                    <i class="fa-solid fa-building-circle-check" style="color: var(--primary); font-size: 24px;"></i>
+                </div>
+
+                <div id="loadingArea" class="loading-overlay">
+                    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+                    <p>Syncing with NGO database...</p>
+                </div>
+
+                <div id="formArea" style="display: none;">
+                    <div class="photo-section">
+                        <img src="" id="currentPhoto" alt="NGO Logo">
+                        <div>
+                            <label>Profile/Logo Photo</label>
+                            <input type="file" id="photo_file" accept="image/*" style="border:none; padding:0;">
+                            <small style="color: #166534; font-size: 11px;">Update your organization's display image</small>
+                        </div>
+                    </div>
+
+                    <form id="editForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>NGO ID (System Reference)</label>
+                                <input type="text" id="ngo_id_display" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label>Organization Name</label>
+                                <input type="text" id="ngo_name" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Email Address (Primary Login)</label>
+                                <input type="email" id="ngo_email" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label>Office Phone (Mobile)</label>
+                                <input type="text" id="ngo_office_phone" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Landline</label>
+                                <input type="text" id="ngo_landline">
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Official Website URL</label>
+                                <input type="url" id="ngo_website" placeholder="https://www.yourngo.org">
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Physical Address</label>
+                                <textarea id="ngo_address" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="save-btn" id="saveBtn">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 Pet Connect NGO Portal. All Rights Reserved</p>
+    </footer>
+
+    <script>
+      
+    </script>
+</body>
+</html>

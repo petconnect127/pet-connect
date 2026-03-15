@@ -1,0 +1,10 @@
+# Ignore sensitive logs and temp files
+firebase-debug.log
+*.log
+.firebase/
+
+# Ignore heavy dependency folders
+node_modules/
+
+# Ignore OS-specific files
+.DS_Store
